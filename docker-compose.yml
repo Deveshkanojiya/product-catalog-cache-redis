@@ -1,0 +1,25 @@
+services:
+  mysql-db:
+    image: mysql:8.0
+    container_name: mysql-db
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: catalogdb
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+  redis-cache:
+    image: redis:7
+    container_name: redis-cache
+
+  app:
+    build: .
+    container_name: product-catalog-cache-app
+    depends_on:
+      - mysql-db
+      - redis-cache
+    ports:
+      - "8080:8080"
+
+volumes:
+  mysql_data:
